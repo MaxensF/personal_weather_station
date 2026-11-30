@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.2
+
+### Added
+
+- **The setup now warns about HTTPS-only firmwares.** Bresser and MeteoChamp
+  consoles on firmware 3.02 and later upload over HTTPS only, and their
+  embedded TLS stack cannot negotiate a *modern*, TLS 1.3-only profile.
+  Pointed at one, the station dies at the handshake — before Home Assistant
+  sees anything — so no repair is raised and nothing shows up anywhere. The
+  warning now appears on the server-settings screen, on the timeout screen
+  and in the "no station yet" repair, in every language, with a matching
+  troubleshooting note in the readme: put a TLS-terminating proxy on an
+  *intermediate* profile in front of Home Assistant and point the station
+  at it.
+
 ## 1.2.1
 
 ### Fixed
