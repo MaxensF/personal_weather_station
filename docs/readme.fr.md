@@ -185,6 +185,15 @@ Appuyez ensuite sur **Save**.
 > Certains firmwares Bresser à partir de la **3.02** refusent le HTTP simple.
 > Home Assistant doit alors servir du HTTPS sur une adresse que votre station
 > peut joindre.
+>
+> Ces firmwares ne savent pas non plus négocier un profil TLS *modern*. Si le
+> serveur qui répond en HTTPS — Home Assistant lui-même, ou un reverse proxy
+> devant lui — en utilise un, passez-le en *intermediate*. Pour le HTTPS propre
+> à Home Assistant, c'est **Paramètres → Système → Réseau → profil SSL →
+> Intermediate v6**. Sinon la négociation TLS échoue, la station abandonne
+> avant que Home Assistant ne voie la moindre requête, et rien n'apparaît
+> nulle part, pas même une réparation. Observé sur une console Bresser en
+> firmware 3.04.
 
 ### Toute station gérant le protocole PWS
 
@@ -314,6 +323,12 @@ Une réparation disparaît d'elle-même dès que cette station est acceptée.
 Si rien n'apparaît du tout — pas même une réparation — c'est que les requêtes
 n'atteignent pas Home Assistant. Vérifiez l'URL, le port, et si votre firmware
 exige HTTPS. Et vérifiez que vous avez bien appuyé sur **Confirm & Exit**.
+
+Si le firmware exige HTTPS, vérifiez aussi le profil TLS de ce qui y répond :
+un profil *modern* refoule ces stations pendant la négociation, avant même que
+la requête n'existe. Le passer en *intermediate* suffit — pour le HTTPS propre
+à Home Assistant, c'est **Paramètres → Système → Réseau → profil SSL →
+Intermediate v6**.
 
 Activer **Journaliser chaque requête reçue** dans les options écrit le contenu
 complet de chaque requête dans le journal, le temps de configurer une station.

@@ -175,10 +175,11 @@ Then press **Save**.
 >
 > Those firmwares also cannot negotiate a *modern* TLS profile. If the server
 > answering HTTPS — Home Assistant itself, or a reverse proxy in front of it —
-> uses one, switch it to *intermediate*. Otherwise the TLS handshake fails, the
-> station gives up before Home Assistant sees a single request, and nothing
-> shows up anywhere, not even a repair. Seen on a Bresser console running
-> firmware 3.04.
+> uses one, switch it to *intermediate*. For Home Assistant's own HTTPS that is
+> **Settings → System → Network → SSL profile → Intermediate v6**. Otherwise
+> the TLS handshake fails, the station gives up before Home Assistant sees a
+> single request, and nothing shows up anywhere, not even a repair. Seen on a
+> Bresser console running firmware 3.04.
 
 ### Any station supporting the PWS protocol
 
@@ -306,7 +307,9 @@ HTTPS. And check you pressed **Confirm & Exit**.
 
 If the firmware requires HTTPS, check the TLS profile of whatever answers it as
 well: a *modern* profile turns those stations away during the handshake, before
-any request exists. Switching it to *intermediate* is enough.
+any request exists. Switching it to *intermediate* is enough — for Home
+Assistant's own HTTPS that is **Settings → System → Network → SSL profile →
+Intermediate v6**.
 
 Turning on **Log every incoming request** in the options writes the full content
 of each request to the log while you are setting a station up.

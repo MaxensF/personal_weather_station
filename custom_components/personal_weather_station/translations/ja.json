@@ -22,7 +22,7 @@
       },
       "form": {
         "title": "ステップ 4/5 — サーバー設定",
-        "description": "{image}\n\nフォームに入力し、**Save** を押します。\n\n**URL**\n{urls}\n`http://` も `https://` も付けません。ご自宅のネットワーク内でステーションから到達できるアドレスを使ってください。このために Home Assistant をインターネットへ公開する理由はありません。ステーションが名前を解決できない場合は IP アドレスを入れてください。\n\n**Station ID** — お好きなもので構いません。これが Home Assistant での機器名になります。\n\n**Station key** — {key_hint}。\n\n**Upload interval** — 1 分が手頃な値です。\n\n**API type** — *WSLink API*。*WUnderground API* は、お使いのステーションが WSLink を提供していない場合にのみ選んでください。測定値は半分、チャンネルは 4 つだけです。\n\n**Upload** — 有効のままにします。\n\n> ⏱️ この画面に長く留まると Wi-Fi が切れるステーションがあります。アドレスを手元に用意し、一気に入力して保存してください。\n\n> 🔒 **3.02** 以降のファームウェアは HTTPS でしか送信せず、*modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバー（Home Assistant 自身、またはその前段のプロキシ）がこのプロファイルを使っている場合は *intermediate* に切り替えてください。そうしないと、Home Assistant が何も受け取らないうちにステーションが拒否されます。"
+        "description": "{image}\n\nフォームに入力し、**Save** を押します。\n\n**URL**\n{urls}\n`http://` も `https://` も付けません。ご自宅のネットワーク内でステーションから到達できるアドレスを使ってください。このために Home Assistant をインターネットへ公開する理由はありません。ステーションが名前を解決できない場合は IP アドレスを入れてください。\n\n**Station ID** — お好きなもので構いません。これが Home Assistant での機器名になります。\n\n**Station key** — {key_hint}。\n\n**Upload interval** — 1 分が手頃な値です。\n\n**API type** — *WSLink API*。*WUnderground API* は、お使いのステーションが WSLink を提供していない場合にのみ選んでください。測定値は半分、チャンネルは 4 つだけです。\n\n**Upload** — 有効のままにします。\n\n> ⏱️ この画面に長く留まると Wi-Fi が切れるステーションがあります。アドレスを手元に用意し、一気に入力して保存してください。\n\n> 🔒 **3.02** 以降のファームウェアは HTTPS でしか送信せず、*modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバー（Home Assistant 自身、またはその前段のプロキシ）がこのプロファイルを使っている場合は *intermediate* に切り替えてください。そうしないと、Home Assistant が何も受け取らないうちにステーションが拒否されます。Home Assistant 自身の HTTPS の場合、**設定 → システム → ネットワーク → SSL プロファイル → Intermediate v6** です。"
       },
       "confirm": {
         "title": "ステップ 5/5 — confirm & exit",
@@ -34,7 +34,7 @@
       },
       "timeout": {
         "title": "まだ何も届いていません",
-        "description": "この {minutes} 分の間、どのステーションからも送信がありません。{key_hint_extra}\n\nよくある原因は、ステーションから届かないアドレス、**Confirm & Exit** の押し忘れ、または HTTPS を要求する 3.02 以降のファームウェアです。\n\nこれらの HTTPS ファームウェアは *modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバーがこれを使っていると、Home Assistant が何も受け取らないうちにステーションが拒否されるため、修復も表示されません。*intermediate* に切り替えてください。\n\n向ける先のアドレス:\n{urls}\n送信を待ち受けているエンドポイント:\n{endpoints}\n\n「次へ」を押せばこのまま完了できます。設定は保持され、エンドポイントが実際に待ち受けを始め、ステーションが現れるまで修復項目がここへ連れ戻します。"
+        "description": "この {minutes} 分の間、どのステーションからも送信がありません。{key_hint_extra}\n\nよくある原因は、ステーションから届かないアドレス、**Confirm & Exit** の押し忘れ、または HTTPS を要求する 3.02 以降のファームウェアです。\n\nこれらの HTTPS ファームウェアは *modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバーがこれを使っていると、Home Assistant が何も受け取らないうちにステーションが拒否されるため、修復も表示されません。*intermediate* に切り替えてください。Home Assistant 自身の HTTPS の場合、**設定 → システム → ネットワーク → SSL プロファイル → Intermediate v6** です。\n\n向ける先のアドレス:\n{urls}\n送信を待ち受けているエンドポイント:\n{endpoints}\n\n「次へ」を押せばこのまま完了できます。設定は保持され、エンドポイントが実際に待ち受けを始め、ステーションが現れるまで修復項目がここへ連れ戻します。"
       }
     },
     "abort": {
@@ -80,7 +80,7 @@
       },
       "form": {
         "title": "ステップ 4/5 — サーバー設定",
-        "description": "{image}\n\nフォームに入力し、**Save** を押します。\n\n**URL**\n{urls}\n`http://` も `https://` も付けません。ご自宅のネットワーク内でステーションから到達できるアドレスを使ってください。このために Home Assistant をインターネットへ公開する理由はありません。ステーションが名前を解決できない場合は IP アドレスを入れてください。\n\n**Station ID** — お好きなもので構いません。これが Home Assistant での機器名になります。\n\n**Station key** — {key_hint}。\n\n**Upload interval** — 1 分が手頃な値です。\n\n**API type** — *WSLink API*。*WUnderground API* は、お使いのステーションが WSLink を提供していない場合にのみ選んでください。測定値は半分、チャンネルは 4 つだけです。\n\n**Upload** — 有効のままにします。\n\n> ⏱️ この画面に長く留まると Wi-Fi が切れるステーションがあります。アドレスを手元に用意し、一気に入力して保存してください。\n\n> 🔒 **3.02** 以降のファームウェアは HTTPS でしか送信せず、*modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバー（Home Assistant 自身、またはその前段のプロキシ）がこのプロファイルを使っている場合は *intermediate* に切り替えてください。そうしないと、Home Assistant が何も受け取らないうちにステーションが拒否されます。"
+        "description": "{image}\n\nフォームに入力し、**Save** を押します。\n\n**URL**\n{urls}\n`http://` も `https://` も付けません。ご自宅のネットワーク内でステーションから到達できるアドレスを使ってください。このために Home Assistant をインターネットへ公開する理由はありません。ステーションが名前を解決できない場合は IP アドレスを入れてください。\n\n**Station ID** — お好きなもので構いません。これが Home Assistant での機器名になります。\n\n**Station key** — {key_hint}。\n\n**Upload interval** — 1 分が手頃な値です。\n\n**API type** — *WSLink API*。*WUnderground API* は、お使いのステーションが WSLink を提供していない場合にのみ選んでください。測定値は半分、チャンネルは 4 つだけです。\n\n**Upload** — 有効のままにします。\n\n> ⏱️ この画面に長く留まると Wi-Fi が切れるステーションがあります。アドレスを手元に用意し、一気に入力して保存してください。\n\n> 🔒 **3.02** 以降のファームウェアは HTTPS でしか送信せず、*modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバー（Home Assistant 自身、またはその前段のプロキシ）がこのプロファイルを使っている場合は *intermediate* に切り替えてください。そうしないと、Home Assistant が何も受け取らないうちにステーションが拒否されます。Home Assistant 自身の HTTPS の場合、**設定 → システム → ネットワーク → SSL プロファイル → Intermediate v6** です。"
       },
       "confirm": {
         "title": "ステップ 5/5 — confirm & exit",
@@ -125,7 +125,7 @@
         "step": {
           "confirm": {
             "title": "気象観測所を設定する",
-            "description": "デバイスとセンサーを作るのは気象観測所です。ここで追加するものはありません。\n\n観測所のアプリで観測所を開き、**Settings → Weather server → Other Server** に進んで入力します。\n\n**URL**\n{urls}\n`http://` や `https://` は付けません。観測所が同じネットワーク上で到達できるアドレスを使ってください。このために Home Assistant をインターネットへ公開する理由はありません。観測所が名前を解決できない場合は IP アドレスを入れてください。\n\n**Station ID** — 任意の名前。Home Assistant でのデバイス名になります。\n\n**Station key** — {key_hint}。\n\n**Upload interval** — 1 分が適切です。\n\n**API type** — *WSLink API*。\n\n**Upload** — 有効のままにします。\n\n**Save** を押し、戻ってから **Confirm & Exit** を押します。\n\n> ⚠️ **設定を観測所に書き込むのは Confirm & Exit です。** 保存だけでは何も変わりません。センサーはその 1 秒後に現れます。\n\n> 🔒 **3.02** 以降のファームウェアは HTTPS でしか送信せず、*modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバー（Home Assistant 自身、またはその前段のプロキシ）がこのプロファイルを使っている場合は *intermediate* に切り替えてください。そうしないと、Home Assistant が何も受け取らないうちにステーションが拒否されます。\n\n受信を待ち受けているエンドポイント：\n{endpoints}"
+            "description": "デバイスとセンサーを作るのは気象観測所です。ここで追加するものはありません。\n\n観測所のアプリで観測所を開き、**Settings → Weather server → Other Server** に進んで入力します。\n\n**URL**\n{urls}\n`http://` や `https://` は付けません。観測所が同じネットワーク上で到達できるアドレスを使ってください。このために Home Assistant をインターネットへ公開する理由はありません。観測所が名前を解決できない場合は IP アドレスを入れてください。\n\n**Station ID** — 任意の名前。Home Assistant でのデバイス名になります。\n\n**Station key** — {key_hint}。\n\n**Upload interval** — 1 分が適切です。\n\n**API type** — *WSLink API*。\n\n**Upload** — 有効のままにします。\n\n**Save** を押し、戻ってから **Confirm & Exit** を押します。\n\n> ⚠️ **設定を観測所に書き込むのは Confirm & Exit です。** 保存だけでは何も変わりません。センサーはその 1 秒後に現れます。\n\n> 🔒 **3.02** 以降のファームウェアは HTTPS でしか送信せず、*modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバー（Home Assistant 自身、またはその前段のプロキシ）がこのプロファイルを使っている場合は *intermediate* に切り替えてください。そうしないと、Home Assistant が何も受け取らないうちにステーションが拒否されます。Home Assistant 自身の HTTPS の場合、**設定 → システム → ネットワーク → SSL プロファイル → Intermediate v6** です。\n\n受信を待ち受けているエンドポイント：\n{endpoints}"
           },
           "received": {
             "title": "観測所からの送信を受け取りました",
@@ -133,7 +133,7 @@
           },
           "timeout": {
             "title": "まだ何も受信していません",
-            "description": "{minutes} 分間、送信がありませんでした。\n\n可能性の高い順に：\n\n  - **Confirm & Exit を押しましたか。** サーバー画面を保存しただけでは観測所に何も書き込まれません。\n  - **URL** は {urls_inline} である必要があります。`http://` は付けず、ネットワーク上で観測所から到達できること。\n  - その画面で **Upload** が有効になっている必要があります。\n  - **3.02** 以降の一部の Bresser ファームウェアは平文 HTTP を拒否し、HTTPS を提供するアドレスを必要とします。\n  - これらの HTTPS ファームウェアは *modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバーがこれを使っていると、Home Assistant が何も受け取らないうちにステーションが拒否されるため、修復も表示されません。*intermediate* に切り替えてください。\n  - 送信間隔が単に待ち時間より長いだけかもしれません。\n  - **ステーションキー**：{key_hint}。\n\n観測所が Home Assistant に到達したものの拒否された場合は、**設定 → システム → 修復** に別途報告されます。\n\n閉じても構いません。観測所が現れるまでここに残り、開き直すと待機がやり直されます。"
+            "description": "{minutes} 分間、送信がありませんでした。\n\n可能性の高い順に：\n\n  - **Confirm & Exit を押しましたか。** サーバー画面を保存しただけでは観測所に何も書き込まれません。\n  - **URL** は {urls_inline} である必要があります。`http://` は付けず、ネットワーク上で観測所から到達できること。\n  - その画面で **Upload** が有効になっている必要があります。\n  - **3.02** 以降の一部の Bresser ファームウェアは平文 HTTP を拒否し、HTTPS を提供するアドレスを必要とします。\n  - これらの HTTPS ファームウェアは *modern* の TLS プロファイルとはネゴシエートできません。HTTPS に応答するサーバーがこれを使っていると、Home Assistant が何も受け取らないうちにステーションが拒否されるため、修復も表示されません。*intermediate* に切り替えてください。Home Assistant 自身の HTTPS の場合、**設定 → システム → ネットワーク → SSL プロファイル → Intermediate v6** です。\n  - 送信間隔が単に待ち時間より長いだけかもしれません。\n  - **ステーションキー**：{key_hint}。\n\n観測所が Home Assistant に到達したものの拒否された場合は、**設定 → システム → 修復** に別途報告されます。\n\n閉じても構いません。観測所が現れるまでここに残り、開き直すと待機がやり直されます。"
           }
         },
         "progress": {
